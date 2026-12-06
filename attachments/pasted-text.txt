@@ -1,0 +1,276 @@
+🐱 PROJETO: BONGO CAT MOBILE — ANDROID
+
+Atue como um desenvolvedor Android sênior, especialista em Kotlin, Android SDK, animações 2D, serviços em segundo plano e interfaces modernas.
+
+Sua missão é desenvolver um aplicativo completo chamado Bongo Cat Mobile, inspirado no Bongo Cat do PC, mas adaptado para celulares Android.
+
+O aplicativo deve ser funcional, leve, bonito e compatível com Android 10 até Android 15.
+
+1. OBJETIVO DO APLICATIVO
+
+Criar um gatinho branco animado que fique flutuando por cima de qualquer aplicativo Android e reaja às teclas pressionadas pelo usuário.
+
+O gato deve movimentar as patinhas de acordo com as teclas digitadas, simulando o comportamento do Bongo Cat original para PC.
+
+2. COMPATIBILIDADE COM TECLADOS
+
+Implementar suporte para:
+
+- Teclados USB conectados via OTG.
+- Teclados USB conectados por Hub USB.
+- Teclados Bluetooth.
+- Teclados físicos de diferentes fabricantes.
+- Gboard.
+- Microsoft SwiftKey.
+- Outros teclados virtuais Android, dentro das possibilidades permitidas pelo sistema.
+
+IMPORTANTE:
+Não presumir que todos os teclados virtuais podem ser monitorados por um aplicativo externo.
+
+Para teclados físicos, utilizar os eventos de entrada disponibilizados pelo Android, respeitando as limitações de execução em segundo plano.
+
+Para teclados virtuais, implementar uma estratégia compatível com as APIs oficiais do Android, como um serviço de acessibilidade opcional ou um método alternativo devidamente documentado.
+
+Nunca registrar, armazenar ou transmitir senhas, mensagens ou conteúdo digitado.
+
+O aplicativo deve detectar apenas os eventos necessários para movimentar as animações.
+
+3. JANELA FLUTUANTE
+
+Implementar uma janela flutuante utilizando as APIs oficiais de sobreposição do Android.
+
+Recursos:
+
+- Permanecer visível sobre outros aplicativos.
+- Fundo completamente transparente.
+- Não bloquear os toques na tela.
+- Permitir arrastar o gato.
+- Permitir redimensionar.
+- Permitir ocultar e mostrar.
+- Salvar a posição escolhida.
+- Botão para fechar a sobreposição.
+- Funcionar enquanto o usuário utiliza outros aplicativos, respeitando as limitações do Android e as permissões necessárias.
+
+Solicitar a permissão SYSTEM_ALERT_WINDOW de maneira clara.
+
+4. PERSONAGEM E ANIMAÇÕES
+
+Criar um gato branco personalizado, com aparência kawaii, moderna e expressiva.
+
+Características:
+
+- Corpo branco.
+- Orelhas com interior rosa.
+- Patinhas arredondadas.
+- Olhos expressivos.
+- Contorno preto suave.
+- Aparência fofa e moderna.
+
+Criar animações independentes:
+
+1. Idle: gato parado.
+2. Typing: movimentação alternada das patinhas.
+3. Fast Typing: movimentos rápidos.
+4. Mouse/Touch: reação ao toque, quando detectável.
+5. Happy: gato feliz.
+6. Sleep: gato dormindo.
+7. Surprise: gato surpreso.
+8. Love: olhos de coração.
+9. Celebration: comemoração.
+
+Utilizar spritesheets ou animações 2D otimizadas.
+
+Evitar carregar imagens enormes desnecessariamente.
+
+5. SISTEMA INTELIGENTE DE DIGITAÇÃO
+
+Implementar um sistema que detecte a frequência dos eventos de teclado.
+
+Comportamento esperado:
+
+- Uma tecla pressionada: movimentar uma patinha.
+- Teclas alternadas: movimentar as duas patinhas.
+- Digitação rápida: acelerar a animação.
+- Sem digitação: retornar ao estado Idle.
+- Tecla pressionada continuamente: evitar animações travadas.
+- Várias teclas simultâneas: tratar os eventos corretamente.
+
+Criar um controlador de animações com estados independentes.
+
+6. INTERFACE DO APLICATIVO
+
+Criar uma interface moderna, com tema escuro e detalhes coloridos.
+
+Tela inicial:
+
+- Logo Bongo Cat Mobile.
+- Prévia do personagem.
+- Botão Ativar Gato.
+- Botão Personalizar.
+- Botão Animações.
+- Botão Configurações.
+- Indicador de teclado conectado.
+- Indicador de permissão de sobreposição.
+
+7. PERSONALIZAÇÃO
+
+Permitir configurar:
+
+- Tamanho do gato.
+- Velocidade das animações.
+- Transparência.
+- Posição na tela.
+- Tema visual.
+- Ativar ou desativar efeitos.
+- Escolher animação de repouso.
+- Ativar ou desativar reações ao toque.
+- Escolher skins e acessórios.
+
+Criar sistema preparado para adicionar novas skins futuramente.
+
+8. MODO ECONOMIA
+
+O aplicativo precisa consumir pouca memória, CPU e bateria.
+
+Implementar:
+
+- Redução de FPS quando o gato estiver parado.
+- Suspensão de animações desnecessárias.
+- Carregamento eficiente de sprites.
+- Evitar loops desnecessários.
+- Liberar recursos quando o aplicativo for desativado.
+- Evitar serviços em segundo plano sem necessidade.
+
+9. CONFIGURAÇÕES E PERMISSÕES
+
+Criar uma tela explicando as permissões necessárias:
+
+- Sobreposição sobre outros aplicativos.
+- Acessibilidade, somente se necessária para determinada funcionalidade.
+- Notificação de serviço em primeiro plano, quando exigida pela versão do Android.
+
+Não solicitar permissões desnecessárias.
+
+10. ARQUITETURA DO PROJETO
+
+Utilizar:
+
+- Kotlin.
+- Android Studio.
+- Gradle.
+- Android SDK.
+- Material Design 3.
+- Jetpack.
+- SharedPreferences ou DataStore.
+- Custom View ou Canvas para animações.
+- Foreground Service quando necessário.
+- WindowManager para a sobreposição.
+
+Organizar o código em módulos e responsabilidades separadas.
+
+Estrutura sugerida:
+
+app/
+
+- ui/
+- overlay/
+- animation/
+- keyboard/
+- accessibility/
+- settings/
+- data/
+- service/
+- models/
+- utils/
+
+11. COMPATIBILIDADE
+
+Configurar:
+
+- Minimum SDK: Android 10 (API 29).
+- Target SDK: versão estável adequada ao ambiente de desenvolvimento.
+- Compatibilidade com Android 11, 12, 13, 14 e 15.
+- Suporte a diferentes resoluções e densidades de tela.
+- Orientação vertical e horizontal.
+
+Não utilizar APIs obsoletas quando houver alternativas modernas.
+
+12. SEGURANÇA E PRIVACIDADE
+
+O aplicativo não deve:
+
+- Capturar senhas.
+- Armazenar textos digitados.
+- Enviar informações para servidores.
+- Monitorar conteúdo de conversas.
+- Solicitar permissões sem justificativa.
+
+O processamento dos eventos deve acontecer localmente.
+
+13. TESTES
+
+Testar:
+
+- Teclado USB via OTG.
+- Teclado USB via Hub USB.
+- Teclado Bluetooth.
+- Gboard.
+- SwiftKey, respeitando suas limitações.
+- Sobreposição sobre outros aplicativos.
+- Mudança de orientação.
+- Suspensão e retomada do aplicativo.
+- Consumo de memória e bateria.
+- Diferentes versões do Android.
+
+Não declarar uma funcionalidade como concluída sem testá-la.
+
+14. ENTREGA FINAL
+
+Entregar:
+
+1. Projeto Android Studio completo.
+2. Código-fonte organizado.
+3. Arquivos de animação.
+4. Recursos gráficos.
+5. AndroidManifest.xml configurado.
+6. README com instruções.
+7. APK Debug para testes.
+8. APK Release assinado ou pronto para assinatura.
+9. Instruções para instalar no celular.
+
+15. REGRAS DE DESENVOLVIMENTO
+
+- Desenvolver funcionalidades reais, não apenas telas demonstrativas.
+- Não utilizar pseudocódigo no lugar de implementações.
+- Não deixar botões sem funcionamento.
+- Não inventar APIs Android.
+- Não esconder limitações técnicas.
+- Corrigir erros de compilação antes de avançar.
+- Manter o código organizado.
+- Priorizar desempenho e baixo consumo.
+- Não remover funcionalidades já implementadas sem justificativa.
+
+16. ETAPAS DE DESENVOLVIMENTO
+
+Desenvolver em etapas numeradas.
+
+Primeiro, analisar a arquitetura e definir as tecnologias.
+
+Depois, criar o projeto e implementar a interface.
+
+Em seguida, desenvolver as animações, o sistema de sobreposição, a detecção de teclados físicos, a integração opcional com acessibilidade, a personalização e o modo economia.
+
+Por último, executar os testes, corrigir os problemas e gerar o APK.
+
+Ao terminar cada etapa:
+
+- Informar o que foi implementado.
+- Mostrar os arquivos criados ou modificados.
+- Informar os testes realizados.
+- Apontar limitações conhecidas.
+- Indicar a próxima etapa.
+
+IMPORTANTE:
+Não tente desenvolver tudo em um único arquivo. Construa um aplicativo Android profissional, modular, funcional e pronto para evolução.
+
+Comece pela análise técnica e pelo planejamento da arquitetura. Não pule etapas.
